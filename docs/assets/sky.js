@@ -15,7 +15,7 @@ if(M==6){f=2.1*cell(p+vec2(.1,T*.07));}
 if(M==7){f=5.*sm(length(p-vec2(-.34,-.1)),length(p-vec2(.34,.12)),.34)-T*.4;}
 if(M==8){f=3.*A+3.*log(r+.12)-r*.6-T*.4;amp=smoothstep(0.,.18,r);}
 amp*=1.-.6*smoothstep(.35,1.5,r);vec3 k=vec3(.043,.043,.055);float s=fract(f);w=fwidth(f);
-if(M==1)w=min(fwidth(6.*A),fwidth(6.*fract(A+.5)))+fwidth(1.5*log(r)+.25*sin(r*5.));if(M==8)w=min(fwidth(3.*A),fwidth(3.*fract(A+.5)))+fwidth(3.*log(r+.12)-r*.6);
+if(M==1)w=min(fwidth(6.*A),fwidth(6.*fract(A)))+fwidth(1.5*log(r)+.25*sin(r*5.));if(M==8)w=min(fwidth(3.*A),fwidth(3.*fract(A)))+fwidth(3.*log(r+.12)-r*.6);
 vec2 n=F/R;float q=.86*(1.-smoothstep(.42,.80,n.x+.08*sin(n.y*5.)));q=max(q,.72*exp(-pow(r/.40,4.)));if(R.x<R.y*1.05)q=.80;amp*=1.-q;
 float dl=length((F-D)/Z);amp*=1.+.9*exp(-dl*dl/90000.);amp+=.10*exp(-dl*dl/60000.);
 vec3 col=mix(k,b,clamp(pow(s,2.2)*amp,0.,1.));col+=(c-b)*pow(s,14.)*.7*min(amp,1.);col=mix(col,k,smoothstep(1.-w*1.2,1.,s));

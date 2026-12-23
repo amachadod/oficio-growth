@@ -96,7 +96,7 @@ Plain JavaScript, no dependencies, Node.js 20+, `node:test`. The duel is an exac
 
 ## Part of Oficio
 
-The first nine tools run the work: [AdsDetective](https://github.com/amachadod/adsdetective), [Plano](https://github.com/amachadod/plano), [Rodaje](https://github.com/amachadod/rodaje), [Signalpost](https://github.com/amachadod/signalpost), [Recado](https://github.com/amachadod/recado), [Barrio](https://github.com/amachadod/barrio), [Pulso](https://github.com/amachadod/pulso), [Minuta](https://github.com/amachadod/minuta) and [Posta](https://github.com/amachadod/posta).
+[Oficio](https://amachadod.github.io/oficio/) is the first set. Its nine tools run the work: [AdsDetective](https://github.com/amachadod/adsdetective), [Plano](https://github.com/amachadod/plano), [Rodaje](https://github.com/amachadod/rodaje), [Signalpost](https://github.com/amachadod/signalpost), [Recado](https://github.com/amachadod/recado), [Barrio](https://github.com/amachadod/barrio), [Pulso](https://github.com/amachadod/pulso), [Minuta](https://github.com/amachadod/minuta) and [Posta](https://github.com/amachadod/posta).
 
 ## Contact
 
