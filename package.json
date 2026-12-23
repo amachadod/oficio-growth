@@ -1,0 +1,16 @@
+{
+  "name": "oficio-growth",
+  "version": "1.0.0",
+  "description": "Nine small tools for growth marketing that share one campaign file: trends, search demand, video openings, calendar, launch check, budget pacing, search terms, A/B tests and funnels. Works from exports, in the browser or the command line.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alberto Machado Domínguez",
+  "engines": { "node": ">=20" },
+  "bin": { "growth": "bin/growth.js" },
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "build:demo": "node examples/make.js && node scripts/build-demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["growth-marketing", "paid-media", "google-ads", "seo", "ab-testing", "budget-pacing", "utm", "funnel", "marketing", "portfolio"]
+}

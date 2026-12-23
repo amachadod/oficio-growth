@@ -1,0 +1,152 @@
+{
+ "oficio": 1,
+ "name": "Matcha at home",
+ "start": "2027-04-01",
+ "end": "2027-04-30",
+ "budget": 900,
+ "currency": "EUR",
+ "items": [
+  {
+   "id": "adsdetective:example",
+   "tool": "adsdetective",
+   "kind": "task",
+   "title": "Read which competitor ads have run longest",
+   "date": "2027-03-08",
+   "status": "done"
+  },
+  {
+   "id": "minuta:example",
+   "tool": "minuta",
+   "kind": "task",
+   "title": "Turn the kick-off call into tasks",
+   "date": "2027-03-09",
+   "status": "done"
+  },
+  {
+   "id": "plano:example",
+   "tool": "plano",
+   "kind": "budget",
+   "title": "Agree the €900 budget and the split",
+   "date": "2027-03-11",
+   "status": "done"
+  },
+  {
+   "id": "marea:example",
+   "tool": "marea",
+   "kind": "trend",
+   "title": "Publish on \"matcha at home\"",
+   "date": "2027-03-24",
+   "end": "2027-03-30"
+  },
+  {
+   "id": "faro:example",
+   "tool": "faro",
+   "kind": "page",
+   "title": "Write: how to make matcha",
+   "date": "2027-03-22"
+  },
+  {
+   "id": "rodaje:example",
+   "tool": "rodaje",
+   "kind": "video",
+   "title": "Film the 30-second video",
+   "date": "2027-03-17",
+   "channel": "Shoot"
+  },
+  {
+   "id": "gancho:example",
+   "tool": "gancho",
+   "kind": "video",
+   "title": "Use the new opening",
+   "date": "2027-03-25",
+   "channel": "Short video"
+  },
+  {
+   "id": "salida:example",
+   "tool": "salida",
+   "kind": "launch",
+   "title": "Launch pt_meta_sales_matcha-at-home_202704",
+   "date": "2027-04-01",
+   "status": "blocked",
+   "channel": "Meta",
+   "note": "No conversion event."
+  },
+  {
+   "id": "recado:example",
+   "tool": "recado",
+   "kind": "email",
+   "title": "Welcome email for new buyers",
+   "date": "2027-04-02",
+   "channel": "Email",
+   "time": "09:30"
+  },
+  {
+   "id": "signalpost:example",
+   "tool": "signalpost",
+   "kind": "post",
+   "title": "Three mistakes with matcha",
+   "date": "2027-04-06",
+   "channel": "Instagram",
+   "time": "18:00"
+  },
+  {
+   "id": "compas:example",
+   "tool": "compas",
+   "kind": "post",
+   "title": "Customer photo of the week",
+   "date": "2027-04-06",
+   "channel": "Instagram",
+   "time": "20:00"
+  },
+  {
+   "id": "posta:example",
+   "tool": "posta",
+   "kind": "task",
+   "title": "Answer the shops that asked for stock",
+   "date": "2027-04-08"
+  },
+  {
+   "id": "barrio:example",
+   "tool": "barrio",
+   "kind": "task",
+   "title": "Answer comments on the launch post",
+   "date": "2027-04-07"
+  },
+  {
+   "id": "caudal:example",
+   "tool": "caudal",
+   "kind": "budget",
+   "title": "Daily budget: €17",
+   "date": "2027-04-13"
+  },
+  {
+   "id": "criba:example",
+   "tool": "criba",
+   "kind": "ads",
+   "title": "Block 3 searches (€140 wasted)",
+   "date": "2027-04-13",
+   "channel": "Google Search"
+  },
+  {
+   "id": "duelo:example",
+   "tool": "duelo",
+   "kind": "test",
+   "title": "Move the budget to version B",
+   "date": "2027-04-15"
+  },
+  {
+   "id": "embudo:example",
+   "tool": "embudo",
+   "kind": "funnel",
+   "title": "Fix the cart on mobile",
+   "date": "2027-04-16"
+  },
+  {
+   "id": "pulso:example",
+   "tool": "pulso",
+   "kind": "task",
+   "title": "Send the month report",
+   "date": "2027-05-03"
+  }
+ ]
+}

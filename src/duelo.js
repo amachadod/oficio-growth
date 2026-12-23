@@ -1,0 +1,23 @@
+// Duelo: two ads, one question: is B really better, or is it luck? Exact Bayesian answer, no simulation, so it always says the same.
+import { addDays } from "./dates.js";
+const lg = (z) => { const g = [676.5203681218851, -1259.1392167224028, 771.3234287776531, -176.6150291621406, 12.507343278686905, -0.13857109526572012, 9.984369578019572e-6, 1.5056327351493116e-7]; if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lg(1 - z); z -= 1; let x = 0.9999999999998099; g.forEach((v, i) => (x += v / (z + i + 1))); const t = z + 7.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); };
+const density = (x, a, b) => Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) + lg(a + b) - lg(a) - lg(b));
+const ncdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), p = 0.3989422804 * Math.exp(-x * x / 2) * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p; };
+// P(rate B > rate A), adding up both curves over the range where they live.
+export function chanceB(a, b) {
+  const A = [a.wins + 1, a.shown - a.wins + 1], B = [b.wins + 1, b.shown - b.wins + 1], ms = ([p, q]) => [p / (p + q), Math.sqrt(p * q / ((p + q) ** 2 * (p + q + 1)))], [ma, sa] = ms(A), [mb, sb] = ms(B), lo = Math.max(1e-12, Math.min(ma - 9 * sa, mb - 9 * sb)), hi = Math.min(1 - 1e-12, Math.max(ma + 9 * sa, mb + 9 * sb)), N = 4000, h = (hi - lo) / N; let cum = 0, sum = 0, area = 0, prev = density(lo, ...A);
+  for (let i = 1; i <= N; i++) { const x = lo + i * h, fa = density(x, ...A), mid = cum + (prev + density(x - h / 2, ...A)) * h / 4; cum += (prev + fa) * h / 2; const fb = density(x - h / 2, ...B) * h; sum += fb * mid; area += fb; prev = fa; }
+  return Math.min(1, Math.max(0, sum / (area * cum)));
+}
+export function duel(a, b, { bar = 0.9, days = null, minWins = 15 } = {}) {
+  for (const [n, v] of [["A", a], ["B", b]]) { if (!Number.isInteger(v.shown) || !Number.isInteger(v.wins) || v.shown < 1 || v.wins < 0) throw new Error(`Version ${n} needs whole numbers.`); if (v.wins > v.shown) throw new Error(`Version ${n} has more results than people.`); }
+  const ra = a.wins / a.shown, rb = b.wins / b.shown, pB = chanceB(a, b), leader = pB >= 0.5 ? "B" : "A", sure = Math.max(pB, 1 - pB), pooled = (a.wins + b.wins) / (a.shown + b.shown), lift = ra > 0 ? rb / ra - 1 : null, se = Math.sqrt(ra * (1 - ra) / a.shown + rb * (1 - rb) / b.shown), range = [rb - ra - 1.96 * se, rb - ra + 1.96 * se], z = Math.abs(a.shown - b.shown) / Math.sqrt(a.shown + b.shown), warn = [];
+  if (2 * (1 - ncdf(z)) < 0.01) warn.push("The two versions were not shown to a similar number of people. If you asked for 50/50, something in the setup is off. If the platform split it by itself, it was not a fair test.");
+  if (days !== null && days < 7) warn.push(`It has run ${days} day${days === 1 ? "" : "s"}. Let it cover a full week, because people buy differently on weekends.`);
+  const few = Math.min(a.wins, b.wins) < minWins; if (few) warn.push(`One version has fewer than ${minWins} results. Too few to decide.`);
+  const need = pooled > 0 && pooled < 1 && ra !== rb ? Math.ceil(((1.96 + 0.84) ** 2 * (ra * (1 - ra) + rb * (1 - rb))) / (ra - rb) ** 2) : null, decide = sure >= bar && !few && !(days !== null && days < 7);
+  const pct = Math.round(sure * 100), say = decide ? `Pick ${leader}. It is ${pct}% likely to be the better one.` : sure < 0.75 ? "No winner. They work about the same so far." : `${leader} is ahead (${pct}%), but it is not enough yet.`;
+  const act = decide ? `Move the budget to ${leader} and write the next test against it. There is still a ${Math.max(1, 100 - pct)}% chance that the other one is really better${need && need > Math.max(a.shown, b.shown) ? `, so if the change is hard to undo, wait for about ${need.toLocaleString("en-US")} people each` : ""}.` : need && need > Math.max(a.shown, b.shown) ? `Keep both running until each has about ${need.toLocaleString("en-US")} people.` : "Keep both running, or test a bigger change.";
+  return { rateA: ra, rateB: rb, chanceB: pB, leader, sure, lift, range, need, decide, few, warn, say, act, bar, notes: ["Decide the end date before you start. Checking every day and stopping when it looks good makes luck look like a winner.", `"${pct}% sure" compares these two ads with these people. It is not a promise about next month.`] };
+}
+export const dueloItems = (r, today) => [{ id: "duelo:decision", tool: "duelo", kind: "test", title: r.decide ? `Move the budget to version ${r.leader}` : "Read the A/B test again", date: addDays(today, r.decide ? 1 : 7), status: r.decide ? "ready" : "todo", note: `${r.say} ${r.act}` }];

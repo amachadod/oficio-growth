@@ -1,0 +1,4 @@
+Campaign,Ad set,Channel,Country,URL,Conversion event,Audience,Exclude,Daily budget,Start,End
+pt_meta_sales_matcha-at-home_202704,new-people,Meta,Portugal,https://www.kettleandco.example/matcha?utm_source=facebook&utm_medium=paid_social&utm_campaign=matcha_at_home&utm_content=new-people,,New people: tea and coffee,Buyers 180 days,15,2027-04-01,2027-04-30
+pt_meta_sales_matcha-at-home_202704,visitors,Meta,Portugal,https://www.kettleandco.example/matcha?utm_source=facebook&utm_medium=paid_social&utm_campaign=matcha_at_home&utm_content=visitors,Purchase,Visitors 30 days,Buyers 180 days,5,2027-04-01,2027-04-30
+pt_google_sales_matcha-at-home_202704,matcha-powder,Google Search,Portugal,https://www.kettleandco.example/matcha?utm_source=google&utm_medium=cpc&utm_campaign=matcha_at_home&utm_content=matcha-powder,Purchase,Searches,,10,2027-04-01,2027-04-30
