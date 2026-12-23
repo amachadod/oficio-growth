@@ -1,4 +1,4 @@
-// The night sky of each app: curved glowing bands, drawn on the graphics card. The light follows the pointer. Stops when nobody can see it.
+// The night sky of each app: curved glowing bands, drawn on the graphics card. They settle for a moment when the page opens and then stay still.
 const FS = `#extension GL_OES_standard_derivatives:enable
 precision highp float;uniform vec2 R,C,D;uniform float K,T,Z;uniform int M;uniform vec3 b,c;
 float sm(float x,float y,float k){float h=clamp(.5+.5*(y-x)/k,0.,1.);return mix(y,x,h)-k*h*(1.-h);}
@@ -26,9 +26,9 @@ export function sky(cv, { mode, colors, at }) {
   const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, "attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}"], [g.FRAGMENT_SHADER, FS]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) return cv.remove(); g.attachShader(p, h); }
   g.linkProgram(p); g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(p, "q"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
   const u = {}; for (const n of ["R", "C", "D", "K", "T", "Z", "M", "b", "c"]) u[n] = g.getUniformLocation(p, n); g.uniform1i(u.M, mode); g.uniform3fv(u.b, rgb(colors[1])); g.uniform3fv(u.c, rgb(colors[2]));
-  const still = matchMedia("(prefers-reduced-motion: reduce)"); let z, seen = true, last = 0, light = null, to = null, W, H;
-  const size = () => { W = cv.clientWidth; H = cv.clientHeight; z = Math.min(devicePixelRatio || 1, W < 900 ? 1 : 1.25); cv.width = Math.round(W * z); cv.height = Math.round(H * z); g.viewport(0, 0, cv.width, cv.height); last = 0; if (still.matches) draw(4000); };
-  const draw = (ms) => { const c = at(); to ||= c; light = light ? [light[0] + (to[0] - light[0]) * 0.09, light[1] + (to[1] - light[1]) * 0.09] : c; g.uniform2f(u.R, cv.width, cv.height); g.uniform2f(u.C, c[0] * z, c[1] * z); g.uniform2f(u.D, light[0] * z, light[1] * z); g.uniform1f(u.K, Math.min(620, Math.max(420, W * 0.42)) * z); g.uniform1f(u.T, ms / 1500); g.uniform1f(u.Z, z); g.drawArrays(g.TRIANGLES, 0, 3); };
-  const loop = (ms) => { if (seen && !document.hidden && !still.matches && ms - last > 30) { last = ms; draw(ms + 4000); } requestAnimationFrame(loop); };
-  new IntersectionObserver((e) => (seen = e[0].isIntersecting)).observe(cv); addEventListener("resize", size); if (matchMedia("(hover:hover)").matches) addEventListener("pointermove", (e) => (to = [e.pageX, e.pageY])); size(); if (!still.matches) requestAnimationFrame(loop);
+  const still = matchMedia("(prefers-reduced-motion: reduce)"); let z, W, H, begin = 0; const REST = 4000, SETTLE = 1700;
+  const size = () => { W = cv.clientWidth; H = cv.clientHeight; z = Math.min(devicePixelRatio || 1, W < 900 ? 1 : 1.25); cv.width = Math.round(W * z); cv.height = Math.round(H * z); g.viewport(0, 0, cv.width, cv.height); draw(REST); };
+  const draw = (ms) => { const c = at(); g.uniform2f(u.R, cv.width, cv.height); g.uniform2f(u.C, c[0] * z, c[1] * z); g.uniform2f(u.D, c[0] * z, c[1] * z); g.uniform1f(u.K, Math.min(620, Math.max(420, W * 0.42)) * z); g.uniform1f(u.T, ms / 1500); g.uniform1f(u.Z, z); g.drawArrays(g.TRIANGLES, 0, 3); };
+  const open = (ms) => { begin ||= ms; const x = Math.min(1, (ms - begin) / SETTLE); draw(REST - 1500 * (1 - x) ** 3); if (x < 1) requestAnimationFrame(open); };
+  addEventListener("resize", size); size(); if (!still.matches) requestAnimationFrame(open);
 }
